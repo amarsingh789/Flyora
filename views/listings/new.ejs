@@ -1,0 +1,91 @@
+<% layout("layouts/boilerplate") %>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="card shadow-sm border-0 p-4 create-card">
+                <!-- Tittle -->
+                <h3 class="text-center mb-4 fw-semibold">Create Your Listing</h3>
+                <form action="/Flyora" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <!-- Tittle box -->
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-medium">Title</label>
+                    <input type="text" name="listing[title]" placeholder="Add a catchy tittle" class="form-control" required>
+                    <!-- <div class="valid-feedback">
+                        Title looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter valid title.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label fw-medium">Description</label>
+                    <textarea name="listing[description]" placeholder="Describe your place" class="form-control" rows="4" required></textarea>
+                    <!-- <div class="valid-feedback">
+                        Description looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter a short description.
+                    </div>
+                </div>
+                <!-- <div class="mb-3">
+                    <label for="image" class="form-label">Image:</label>
+                    <input type="text" name="listing[image]" class="form-control" placeholder="Enter your image URL">
+                </div> -->
+                <!-- Image box  -->
+                <div class="mb-3">
+                    <label for="image" class="form-label fw-medium">Upload Listing Image</label>
+                    <input type="file" name="listing[image]" class="form-control" required>
+                </div>
+                <!-- 🟢 Category Dropdown Added Here -->
+                <div class="mb-3">
+                    <label for="category" class="form-label fw-medium">Category</label>
+                    <select name="listing[category]" id="category" class="form-select" required>
+                        <option value="" disabled selected>Choose a category</option>
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category %>"><%=category %></option>
+                        <% }) %>
+                    </select>
+                    <!-- <div class="valid-feedback">Category looks good!</div> -->
+                    <div class="invalid-feedback">Please select a valid category.</div>
+                </div>
+                <!-- Price & country -->
+                <div class="row">
+                    <div class="mb-3 col-md-6">
+                        <label for="price" class="form-label fw-medium">Price</label>
+                        <input  name="listing[price]" placeholder="5000" class="form-control" required>
+                        <!-- <div class="valid-feedback">
+                            Price looks good!
+                        </div> -->
+                        <div class="invalid-feedback">
+                            Price should be valid.
+                        </div>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label for="country" class="form-label fw-medium">Country</label>
+                        <input type="text" name="listing[country]" placeholder="India" class="form-control" required>
+                        <!-- <div class="valid-feedback">
+                            Country looks good!
+                        </div> -->
+                        <div class="invalid-feedback">
+                         Country name should be valid.
+                        </div>
+                    </div>
+                </div>
+                <!-- Location box -->
+                <div class="mb-3">
+                    <label for="location" class="form-label fw-medium">Location</label>
+                    <input type="text" name="listing[location]" placeholder="Delhi, Mumbai, etc" class="form-control" required>
+                        <!-- <div class="valid-feedback">
+                            Location looks good!
+                        </div> -->
+                        <div class="invalid-feedback">
+                            Please enter a valid location.
+                        </div>
+                </div>
+                <!-- Submit btn -->
+                <button class="btn btn-dark w-100 py-2 mt-2">Create Listing</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,267 @@
+<% layout("layouts/boilerplate") %>
+<!-- Flash message(for no search results) -->
+<!-- < if(success && success.length > 0) {%>
+    <div class="alert alert-success mt-3 text-center">
+        <=success[0] %>
+    </div>
+< } %>
+< if(error && error.length > 0) {%>
+    <div class="alert alert-danger mt-3 text-center">
+        <=error[0] %>
+    </div>
+< } %> -->
+<!-- no need this section -->
+<!-- < if(noListingsMsg) {%>
+    <div class="alert alert-danger mt-3 text-center">
+        <=noListingsMsg %>
+    </div>
+< } %> -->
+<style>
+    /* #filters{
+        margin-top: 1rem;
+    } */
+     #filters{
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+
+        /* Floating effect for filter bar */
+        position: sticky;
+        top: 5rem;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 1rem;
+        margin: 0.5rem 1rem;
+     }
+     #filters::-webkit-scrollbar {
+        display: none;
+     }
+     .filter{
+        text-align: center;
+        /* margin-right: 2rem;
+        margin-top: 2rem; */
+        /* flex: 0 1 100px; */
+        flex: 0 0 auto;
+        opacity: 0.8;
+        transition: all 0.2s ease;
+     }
+     .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+        transform: scale(1.05);
+        /* transition: all; */
+     }
+     .filter p {
+        font-size:  0.85rem;
+        margin-top: 0.3rem;
+     }
+     .tax-info{
+        display: none;
+     }
+     .tax-toggle{
+        border: 1px solid black;
+        border-radius: 1rem;
+        height: auto;
+        padding: 0.8rem 1.2rem;
+        /* margin-left: 2rem; */
+        /* margin-left: auto; */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-left: auto;
+        margin-bottom: 1rem;
+     }
+     /* Tablet responsive */
+     @media (max-width : 1024px){
+        #filters{
+            justify-content: flex-start;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding: 0.8rem 1rem;
+        }
+        .filter{
+            /* flex: 0 0 auto; */
+            margin-right: 1rem;
+        }
+        .tax-toggle{
+            width: 90%;
+            justify-content: center;
+            /* margin-top: 1rem;
+            margin-bottom: 1rem;
+            margin-left: 0; */
+            margin: 1rem auto;
+            order: 99;
+        }
+     }
+     /* mobile responsive */
+     @media (max-width : 768px){
+        #filters{
+            justify-content: flex-start;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding: 0.5rem;
+        }
+        .filter{
+            flex: 0 0 auto;
+            margin-right: 0.8rem;
+        }
+        .tax-toggle{
+            width: 100%;
+            justify-content: center;
+            /* margin-top: 1rem; */
+            /* margin-bottom: 1rem;
+            margin-left: 0; */ 
+            margin: 1rem auto;
+            order: 99;
+        }
+     }
+</style>
+    <!-- <h2>All Listing</h2> -->
+    <!-- <form action="/Flyora/new" method="get">
+        <button>Create New</button>
+    </form> -->
+    <div id="filters">
+        <div class="filter">
+            <a href="/Flyora/category/trending" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <p>Trending</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/room" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <p>Room</p>
+            </a>
+        </div>
+         <div class="filter">
+            <a href="/Flyora/category/iconicCities" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-mountain-city"></i>
+                </div>
+                <p>Iconic cities</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/mountains" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-mountain"></i>
+                </div>
+                <p>Mountains</p>
+            </a>
+        </div>
+         <div class="filter">
+            <a href="/Flyora/category/castles" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-brands fa-fort-awesome"></i>
+                </div>
+                <p>Castles</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/amazingPools" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-person-swimming"></i>
+                </div>
+                <p>Amazing Pools</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/camping" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-campground"></i>
+                </div>
+                <p>Camping</p>
+            </a>
+        </div>
+         <div class="filter">
+            <a href="/Flyora/category/farms" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <p>Farms</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/arctic" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-snowflake"></i>
+                </div>
+                <p>Arctic</p>
+            </a>
+        </div>
+         <div class="filter">
+            <a href="/Flyora/category/domes" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-igloo"></i>
+                </div>
+                <p>Domes</p>
+            </a>
+        </div>
+        <div class="filter">
+            <a href="/Flyora/category/lake" class="text-decoration-none text-dark">
+                <div>
+                    <i class="fa-solid fa-sailboat"></i>
+                </div>
+                <p>Lake</p>
+            </a>
+        </div>
+        <div class="tax-toggle">
+            <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+        </div>
+      </div>
+    </div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mt-3">
+    <% for(let listing of allListings){ %>
+        <a href="/Flyora/<%=listing._id %>" class="listing-link">
+            <div class="card col listing-card">
+                <img src="<%=listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <b><%= listing.title %></b> <br>
+                        &#8377; <%=listing.price.toLocaleString("en-IN") %> for 2 nights
+                        <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
+                    </p>
+                </div>
+            </div>
+        </a>
+    <% } %>
+</div>
+
+<!-- <div class="card col" style="width: 20rem;"></div> -->
+    <!-- <ul>
+    < for(let listing of allListings){ %>
+        <li><a href="/Flyora/<=listing._id %>"><= listing.title %></a></li>
+    < } %>
+</ul> -->
+
+
+ <script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for(info of taxInfo){
+            if(info.style.display != "inline"){
+                info.style.display = "inline";
+            }else{
+                info.style.display = "none";
+            }
+        }
+    })
+ </script>

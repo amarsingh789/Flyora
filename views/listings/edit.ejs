@@ -1,0 +1,101 @@
+<% layout("layouts/boilerplate") %>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="card shadow-sm border-0 p-4 edit-card">
+                <h3 class="text-center mb-4 fw-semibold">Edit Your Listing</h3>
+                <form action="/Flyora/<%= listing._id %>?_method=PUT" method="post" novalidate class="needs-validation" enctype="multipart/form-data">
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-medium">Tittle</label>
+                    <input type="text" name="listing[title]" value=<%= listing.title %> class="form-control" required>
+                    <!-- <div class="valid-feedback">
+                        Title looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter valid title.
+                    </div>
+                </div>
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label fw-medium">Description</label>
+                    <textarea name="listing[description]" class="form-control" rows="4" required><%=listing.description %></textarea>
+                    <!-- <div class="valid-feedback">
+                        Description looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Please enter a short description.
+                    </div>
+                </div>
+                <!-- Original Image -->
+                <div class="mb-3 text-center">
+                    <p class="fw-medium mb-1">Current Listing Image:</p>
+                    <img src="<%=originalImageUrl %>" alt="Listing_Image" class="rounded shadow-sm img-fluid edit-preview">
+                </div>
+                <!-- Upload New Image -->
+                <div class="mb-3">
+                    <label for="image" class="form-label fw-medium">Upload New Image</label>
+                    <input type="file" name="listing[image]" class="form-control" accept="image/*" >
+                    <!-- <div class="valid-feedback">
+                        Image looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                        Please enter a valid Link for Image
+                    </div> -->
+                </div>
+                <!-- Category -->
+                 <div class="mb-3">
+                    <label for="category" class="form-label fw-medium">Category</label>
+                    <select name="listing[category]" id="category" class="form-select" required>
+                        <option value="" disabled>Select a category</option>
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category %>"<%=listing.category === category ? "selected" : "" %>>
+                                <%=category %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <div class="invalid-feedback">Please select a valid category.</div>
+                 </div>
+                <!-- Price & Country -->
+                <div class="row">
+                    <div class="mb-3 col-md-6">
+                        <label for="price" class="form-label fw-medium">Price</label>
+                        <input type="number" name="listing[price]" value= <%= listing.price %> class="form-control" required>
+                        <!-- <div class="valid-feedback">
+                            Price looks good!
+                        </div> -->
+                        <div class="invalid-feedback">
+                            Price should be valid.
+                        </div>
+                    </div>
+                <div class="mb-3 col-md-6">
+                    <label for="country" class="form-label fw-medium">Country</label>
+                    <input type="text" name="listing[country]" value= <%= listing.country %> class="form-control" required>
+                    <!-- <div class="valid-feedback">
+                        Country looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Country name should be valid.
+                    </div>
+                </div>
+            </div>
+            <!-- Location -->
+            <div class="mb-3">
+                <label for="location" class="form-label fw-medium">Location</label>
+                <input type="text" name="listing[location]" value= <%= listing.location %> class="form-control" required>
+                    <!-- <div class="valid-feedback">
+                        Location looks good!
+                    </div> -->
+                    <div class="invalid-feedback">
+                        Location should be valid.
+                    </div>
+            </div>
+            <!-- Submit btn -->
+            <button class="btn btn-dark w-100 py-2 mt-2">Save Changes</button>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>

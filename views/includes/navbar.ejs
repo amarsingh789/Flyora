@@ -1,0 +1,87 @@
+<style>
+  /* .search-btn{
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .search-box{
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 0.9rem;
+  }
+  .search-btn:hover{
+    background-color: #fe424d;
+    color: #fff;
+  }
+  .search-btn i{
+    display: inline;
+    margin-right: 0.5rem;
+  } */
+   .search-box{
+    border-radius: 25px;
+    padding: 0.5rem 2.5rem;
+    font-size: 0.9rem;
+    width: 250px;
+    transition: all 0.3s ease-in-out;
+   }
+   .search-box:focus{
+    outline: none;
+    box-shadow: 0 0 5px rgba(254, 66, 77, 0.4);
+    border-color: #fe424d;
+   }
+   .search-btn{
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem;
+    margin-left: 0.3rem;
+   }
+   .search-btn:hover{
+    background-color: #fe424d;
+    opacity: 0.9;
+   }
+   /* Tablet Responsive */
+   @media(max-width: 1024px){
+    .search-box{
+      width: 200px !important;
+    }
+   }
+</style>
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid d-flex justify-content-between">
+    <a class="navbar-brand d-flex align-items-center" href="/Flyora">
+      <i class="fa-regular fa-compass me-2 fs-4"></i>
+      <span class="brand fw-bold">Flyora</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <!-- <a class="nav-link" href="/">Home</a> -->
+        <!-- <a class="nav-link" href="/Flyora">Explore</a>
+        <a class="nav-link" href="/Flyora/new">Add New Listing</a> -->
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/Flyora/search" method="get">
+        <input class="form-control me-2 search-box" type="search" placeholder="Search destinations" name="q"/>
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>Search</button>
+      </form>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/Flyora">Explore</a>
+        <a class="nav-link" href="/Flyora/new">Airbnb your home</a>
+        <% if(!currUser){ %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+        <% if(currUser){ %>
+          <a class="nav-link" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
